@@ -52,7 +52,7 @@ export default async function PropertyPage({
   const hasMap = property.lat != null && property.lng != null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-8">
       <nav className="mb-4 text-sm text-[var(--color-muted)]">
         <Link href="/propiedades" className="hover:text-[var(--color-ink)]">
           Propiedades
@@ -62,7 +62,7 @@ export default async function PropertyPage({
       </nav>
 
       <div className="grid gap-8 lg:grid-cols-3">
-        <div className="lg:col-span-2">
+        <div className="min-w-0 lg:col-span-2">
           <Gallery images={property.property_images ?? []} title={property.titulo} />
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -122,7 +122,7 @@ export default async function PropertyPage({
         </div>
 
         {/* Sidebar */}
-        <aside className="lg:col-span-1">
+        <aside className="min-w-0 lg:col-span-1">
           <div className="lg:sticky lg:top-24">
             <div className="rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
               <p className="text-sm text-[var(--color-muted)]">Precio</p>
