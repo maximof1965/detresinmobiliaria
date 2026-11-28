@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { useCallback, useEffect, useState } from 'react';
 import type { PropertyImage } from '@/lib/database.types';
 
@@ -52,7 +52,7 @@ export default function Gallery({
           aria-label="Ver en pantalla completa"
           className="absolute inset-0 z-10 cursor-zoom-in"
         />
-        <Image
+        <SafeImage
           src={current.url}
           alt={current.alt ?? title}
           fill
@@ -101,7 +101,7 @@ export default function Gallery({
                 i === active ? 'border-[var(--color-gold)]' : 'border-transparent'
               }`}
             >
-              <Image
+              <SafeImage
                 src={img.url}
                 alt={img.alt ?? `${title} ${i + 1}`}
                 fill
@@ -131,7 +131,7 @@ export default function Gallery({
             className="relative h-full w-full"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
+            <SafeImage
               src={current.url}
               alt={current.alt ?? title}
               fill

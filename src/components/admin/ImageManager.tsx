@@ -1,12 +1,55 @@
 'use client';
 
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import type { PropertyImage } from '@/lib/database.types';
 
 const BUCKET = 'property-images';
+
+// Fotos nuevas: si son muy grandes se reducen en el navegador antes de subirlas
+// (lado mayor de 2560 px, JPEG de buena calidad). La foto se conserva completa,
+// sin recortes. Si algo falla al procesarla, se sube el archivo original.
+const MAX_SIDE = 2560;
+const KEEP_IF_UNDER_BYTES = 800 * 1024;
+
+async function optimizeForUpload(file: File): Promise<File> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = document.createElement('img');
+    img.src = url;
+    await img.decode();
+    const w = img.naturalWidth;
+    const h = img.naturalHeight;
+    if (!w || !h) return file;
+
+    const scale = Math.min(1, MAX_SIDE / Math.max(w, h));
+    if (scale === 1 && file.size <= KEEP_IF_UNDER_BYTES) return file;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(w * scale);
+    canvas.height = Math.round(h * scale);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+    const blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, 'image/jpeg', 0.85)
+    );
+    if (!blob || blob.size >= file.size) return file;
+
+    const name = file.name.replace(/\.[^.]+$/, '') + '.jpg';
+    return new File([blob], name, { type: 'image/jpeg' });
+  } catch {
+    return file;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
 
 export default function ImageManager({
   propertyId,
@@ -48,9 +91,10 @@ export default function ImageManager({
         if (!isAllowed(file)) {
           throw new Error(`Formato no permitido: ${file.name}. Usa PNG, JPG, JPEG o WEBP.`);
         }
-        const ext = file.name.split('.').pop() ?? 'jpg';
+        const toUpload = await optimizeForUpload(file);
+        const ext = toUpload.name.split('.').pop() ?? 'jpg';
         const path = `${propertyId}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-        const { error: upErr } = await supabase.storage.from(BUCKET).upload(path, file);
+        const { error: upErr } = await supabase.storage.from(BUCKET).upload(path, toUpload);
         if (upErr) throw upErr;
         const { data: pub } = supabase.storage.from(BUCKET).getPublicUrl(path);
         const { error: insErr } = await supabase
@@ -166,7 +210,7 @@ export default function ImageManager({
                 dragging === i ? 'opacity-50 ring-2 ring-[var(--color-gold)]' : ''
               }`}
             >
-              <Image src={img.url} alt={img.alt ?? ''} fill sizes="200px" className="pointer-events-none object-cover" />
+              <SafeImage src={img.url} alt={img.alt ?? ''} fill sizes="200px" className="pointer-events-none object-cover" />
               {i === 0 && (
                 <span className="absolute left-1 top-1 rounded bg-[var(--color-gold)] px-2 py-0.5 text-[10px] font-medium text-white">
                   Principal

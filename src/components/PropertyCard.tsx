@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import Link from 'next/link';
 import type { PropertyWithImages } from '@/lib/database.types';
 import { formatPrice, formatArea } from '@/lib/format';
@@ -15,7 +15,7 @@ export default function PropertyCard({ property }: { property: PropertyWithImage
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[var(--color-sand)]">
         {img ? (
-          <Image
+          <SafeImage
             src={img}
             alt={property.titulo}
             fill
