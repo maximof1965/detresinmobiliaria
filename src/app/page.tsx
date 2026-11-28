@@ -39,7 +39,7 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex min-h-[88vh] items-center">
+      <section className="relative flex min-h-[88svh] items-center">
         <Image src={HERO_IMG} alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
@@ -150,7 +150,7 @@ export default async function HomePage() {
               Ver todas →
             </Link>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {latest.map((p) => (
               <PropertyCard key={p.id} property={p} />
             ))}

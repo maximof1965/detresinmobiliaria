@@ -50,6 +50,17 @@ export default async function AdminLayout({
             <LogoutButton />
           </div>
         </div>
+        <nav className="flex items-center gap-5 overflow-x-auto border-t border-[var(--color-line)] px-4 py-2.5 text-sm sm:hidden">
+          <Link href="/admin" className="shrink-0 font-medium hover:text-[var(--color-gold-deep)]">
+            Propiedades
+          </Link>
+          <Link href="/admin/propiedades/nueva" className="shrink-0 font-medium hover:text-[var(--color-gold-deep)]">
+            Nueva
+          </Link>
+          <Link href="/" target="_blank" className="shrink-0 text-[var(--color-muted)] hover:text-[var(--color-ink)]">
+            Ver sitio
+          </Link>
+        </nav>
       </header>
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">{children}</main>
     </div>
