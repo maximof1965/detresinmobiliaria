@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -33,7 +33,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-[var(--color-sand)]/60 via-[var(--color-bg)] to-[var(--color-sand)]/40 px-4">
       <div className="w-full max-w-sm rounded-[var(--radius-card)] border border-[var(--color-line)] bg-[var(--color-surface)] p-8 shadow-xl">
         <div className="mb-6 flex flex-col items-center text-center">
-          <Image
+          <SafeImage
             src="/logo.png"
             alt="DeTres Inmobiliaria"
             width={120}

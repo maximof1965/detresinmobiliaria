@@ -2,6 +2,7 @@
 
 import 'leaflet/dist/leaflet.css';
 import Link from 'next/link';
+import SafeImage from '@/components/SafeImage';
 import { useEffect, useRef, useState } from 'react';
 import type { Map as LeafletMap, Marker } from 'leaflet';
 import { brandCircleIcon, DEFAULT_MAP_CENTER, escapeHtml } from '@/lib/map-marker';
@@ -78,12 +79,15 @@ export default function InventoryMap({ properties }: { properties: MappedPropert
       {selected && (
         <div className="flex flex-col gap-4 border-t border-[var(--color-line)] p-4 sm:flex-row sm:items-center">
           {selected.image && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={selected.image}
-              alt={selected.titulo}
-              className="h-28 w-full rounded-lg object-cover sm:h-24 sm:w-36"
-            />
+            <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-lg sm:h-24 sm:w-36">
+              <SafeImage
+                src={selected.image}
+                alt={selected.titulo}
+                fill
+                sizes="(max-width: 640px) 100vw, 144px"
+                className="object-cover"
+              />
+            </div>
           )}
           <div className="min-w-0 flex-1">
             <p className="text-xs font-medium uppercase tracking-wide text-[var(--color-gold-deep)]">

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import Link from 'next/link';
 import SearchBar from '@/components/SearchBar';
 import PropertyCard from '@/components/PropertyCard';
@@ -40,7 +40,7 @@ export default async function HomePage() {
     <>
       {/* HERO */}
       <section className="relative flex min-h-[88svh] items-center">
-        <Image src={HERO_IMG} alt="" fill priority sizes="100vw" className="object-cover" />
+        <SafeImage src={HERO_IMG} alt="" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/70" />
         <div className="relative mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="max-w-2xl animate-fade-in-up">

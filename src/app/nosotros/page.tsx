@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import ContactForm from '@/components/ContactForm';
 import { siteConfig } from '@/lib/config';
 
@@ -20,7 +20,7 @@ export default function NosotrosPage() {
   return (
     <>
       <section className="relative flex min-h-[52vh] items-center">
-        <Image
+        <SafeImage
           src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
           alt=""
           fill
@@ -109,7 +109,7 @@ export default function NosotrosPage() {
 
       <section className="bg-[var(--color-sand)]/40">
         <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-16 text-center sm:px-6 lg:px-8">
-          <Image
+          <SafeImage
             src="/logo.png"
             alt={siteConfig.fullName}
             width={260}
