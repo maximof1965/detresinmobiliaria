@@ -9,6 +9,9 @@ export default function Footer() {
   const pathname = usePathname();
   if (pathname?.startsWith('/admin')) return null;
 
+  // En la ficha hay una barra fija abajo (movil/tablet): dejar espacio para que no tape la ultima fila.
+  const isFicha = /^\/propiedades\/[^/]+/.test(pathname ?? '');
+
   return (
     <footer className="border-t border-[var(--color-line)] bg-[var(--color-ink)] text-[var(--color-sand)]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
@@ -50,7 +53,7 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a href={`mailto:${siteConfig.email}`} className="hover:text-white">
+              <a href={`mailto:${siteConfig.email}`} className="break-all hover:text-white">
                 {siteConfig.email}
               </a>
             </li>
@@ -64,7 +67,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-xs text-[var(--color-sand)]/50 sm:flex-row sm:px-6 lg:px-8">
+        <div className={`mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 pt-6 ${isFicha ? 'pb-28 lg:pb-6' : 'pb-6'} text-xs text-[var(--color-sand)]/50 sm:flex-row sm:px-6 lg:px-8`}>
           <p>
             © {new Date().getFullYear()} {siteConfig.fullName}. Todos los derechos reservados.
           </p>

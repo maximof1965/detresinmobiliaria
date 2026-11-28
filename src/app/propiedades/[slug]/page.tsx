@@ -52,7 +52,7 @@ export default async function PropertyPage({
   const hasMap = property.lat != null && property.lng != null;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-28 pt-8 sm:px-6 lg:px-8 lg:pb-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <nav className="mb-4 text-sm text-[var(--color-muted)]">
         <Link href="/propiedades" className="hover:text-[var(--color-ink)]">
           Propiedades
